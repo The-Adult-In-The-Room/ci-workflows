@@ -32,7 +32,7 @@ Each consumer repo should expose:
 
 ## e2e testing
 
-All e2e jobs use [Lightpanda](https://github.com/lightpanda-io/browser) for fast, consistent headless testing. The `playwright-test` composite action installs Lightpanda automatically.
+All e2e jobs use [Lightpanda](https://github.com/lightpanda-io/browser) for fast, consistent headless testing. Since `@lightpanda/browser` v2, the browser binary ships in the package's optional platform dependencies, so consumers get it from `npm ci` with no separate install step.
 
 ## Workflows and actions in this repo
 
@@ -41,7 +41,7 @@ Reusable workflows (consumers reference these via `workflow_call`):
 | Kind | Name | Path | Purpose |
 |------|------|------|---------|
 | Composite action | `setup-node` | `.github/actions/setup-node` | Install Node.js from `.nvmrc` and run `npm ci`. |
-| Composite action | `playwright-test` | `.github/actions/playwright-test` | Install Lightpanda and run a Playwright e2e npm script. |
+| Composite action | `playwright-test` | `.github/actions/playwright-test` | Run a Playwright e2e npm script. |
 | Reusable workflow | `verify` | `.github/workflows/verify.yml` | PR gate: lint/test + acceptance e2e + optional Lighthouse CI. |
 | Reusable workflow | `deploy-and-smoke` | `.github/workflows/deploy-and-smoke.yml` | Deploy to Railway, run smoke e2e tests, and roll back on failure. |
 | Reusable workflow | `smoke` | `.github/workflows/smoke.yml` | Smoke e2e tests against a provided base URL. |
