@@ -18,7 +18,7 @@ All e2e jobs use [Lightpanda](https://github.com/lightpanda-io/browser) for fast
 | Action | Path | Purpose |
 | --- | --- | --- |
 | `setup-node` | `.github/actions/setup-node` | Install Node.js from `.nvmrc` and run `npm ci`. |
-| `playwright-test` | `.github/actions/playwright-test` | Install Lightpanda and run a Playwright e2e npm script. |
+| `playwright-test` | `.github/actions/playwright-test` | Run a Playwright e2e npm script. |
 
 On failure `playwright-test` uploads a `playwright-report` artifact named `playwright-report-<script>`, with every character `upload-artifact` rejects (`" : < > | * ? \r \n \ /`) rewritten to `-`. So `test:e2e:regression` uploads as `playwright-report-test-e2e-regression` — the colon has to go, because artifacts are downloaded onto NTFS volumes where it is a path separator.
 

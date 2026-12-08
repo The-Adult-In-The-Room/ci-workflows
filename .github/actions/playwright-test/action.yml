@@ -1,5 +1,5 @@
 name: Playwright Test
-description: Install Lightpanda and run a Playwright e2e test suite.
+description: Run a Playwright e2e test suite.
 
 inputs:
   command:
@@ -14,10 +14,6 @@ runs:
   using: composite
   steps:
     - uses: The-Adult-In-The-Room/ci-workflows/.github/actions/setup-node@v4.1.0
-
-    - name: Install Lightpanda
-      run: npx lightpanda install 1.0.2
-      shell: bash
 
     - name: Run e2e tests
       run: npm run "$COMMAND"

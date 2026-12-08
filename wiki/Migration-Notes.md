@@ -131,3 +131,20 @@ This is a backwards-compatible minor release, but the recommended consumer patte
   - [ ] Provide `secrets.RAILWAY_TOKEN` to `deploy-and-smoke.yml`.
   - [ ] Keep `npm run test:e2e:smoke` as the smoke script.
   - [ ] Optionally require `CI / deploy` and `CI / smoke` in branch protection; do **not** require `CI / rollback`.
+
+### v4.x → v5.0.0
+
+`playwright-test` no longer installs a Lightpanda browser binary.
+
+- Breaking change
+  - The `Install Lightpanda` step (`npx lightpanda install 1.0.2`) was removed from the `playwright-test` composite action. Consumers must depend on `@lightpanda/browser` **v2 or later**, which ships the browser binary in its optional platform packages — `npm ci` alone provides it. Consumers still on `@lightpanda/browser` v1.x fail with a "lightpanda binary not found" `ProcessError`.
+  - No input, check-name, or permission changes.
+- Why
+  - Since v2 bundles the binary, the install step downloaded a redundant binary on every run.
+  - Worse, the step pinned browser **1.0.2**, and a CLI-installed binary takes precedence over the bundled one — so CI silently ran an older browser than local development.
+- Consumer update checklist
+  - [ ] Confirm the repo is on `@lightpanda/browser` v2+ (`npm ls @lightpanda/browser`) **before** bumping. Upgrade first if not; v2 keeps the 1.x `lightpanda.serve()` API working, so e2e fixtures pass unchanged.
+  - [ ] Update all `The-Adult-In-The-Room/ci-workflows/...` references to `v5.0.0`.
+  - [ ] Confirm the acceptance e2e job passes on the bump PR.
+- Consumer status at release time
+  - `poe2-tools`, `portfolio`, and `blog` are already on `@lightpanda/browser` v2 with fixtures migrated to the per-worker `CDPServer.launch()` API — their pin bumps are safe to merge (including via Dependabot auto-merge).
